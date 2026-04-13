@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Breva — Artisan Coffee</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 9rem 6% 5rem; position: relative; overflow: hidden;
+    }
+    .hero-glow {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 75% 40%, rgba(200,146,42,0.09) 0%, transparent 65%);
+    }
+    .hero-grain {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-repeat: repeat; background-size: 180px;
+    }
+    .stats { display: flex; gap: 3.5rem; flex-wrap: wrap; margin-top: 4.5rem; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem; color: var(--gold); line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.72rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--muted);
+      margin-top: 0.3rem;
+    }
+    .marquee-wrap {
+      overflow: hidden; border-top: 1px solid rgba(200,146,42,0.15);
+      border-bottom: 1px solid rgba(200,146,42,0.15);
+      padding: 0.9rem 0; background: var(--dark);
+    }
+    .marquee-track {
+      display: flex; gap: 3rem; white-space: nowrap;
+      animation: marquee 22s linear infinite;
+    }
+    .marquee-item {
+      font-size: 0.75rem; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .marquee-item span { color: var(--gold); margin-right: 3rem; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    .feature-icon {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: rgba(200,146,42,0.1); border: 1px solid rgba(200,146,42,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 1.2rem;
+    }
+    .cta-strip {
+      text-align: center; padding: 6rem 6%;
+      background: linear-gradient(135deg, var(--dark) 0%, var(--espresso) 100%);
+      border-top: 1px solid rgba(200,146,42,0.15);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-logo">Bre<span>va</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-grain"></div>
+    <span class="label fade-up">Est. 2018 · Mysuru, India</span>
+    <h1 class="fade-up delay-1">
+      Where Every Cup<br>Tells a <span class="gold">Story.</span>
+    </h1>
+    <p class="muted fade-up delay-2" style="max-width:500px; font-size:1.05rem; margin-top:1.4rem; margin-bottom:2.6rem;">
+      Handcrafted brews, ethically sourced beans, and a warm corner of the world just for you. Step in and stay a while.
+    </p>
+    <div class="fade-up delay-3" style="display:flex; gap:1rem; flex-wrap:wrap;">
+      <a href="gallery.html" class="btn btn-gold">Explore Our Craft</a>
+      <a href="contact.html" class="btn btn-outline">Find Us</a>
+    </div>
+    <div class="stats fade-up delay-3">
+      <div><div class="stat-num">24+</div><div class="stat-label">Bean Origins</div></div>
+      <div><div class="stat-num">6yr</div><div class="stat-label">Of Roasting</div></div>
+      <div><div class="stat-num">1k+</div><div class="stat-label">Happy Guests/Mo</div></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item">Specialty Brews<span>✦</span></span>
+      <span class="marquee-item">Ethically Sourced<span>✦</span></span>
+      <span class="marquee-item">Single Origin<span>✦</span></span>
+      <span class="marquee-item">Fresh Pastries<span>✦</span></span>
+      <span class="marquee-item">Live Music<span>✦</span></span>
+      <span class="marquee-item">Cold Brew<span>✦</span></span>
+      <span class="marquee-item">Pour-Over<span>✦</span></span>
+      <span class="marquee-item">Small Batch Roast<span>✦</span></span>
+      <!-- duplicate for seamless loop -->
+      <span class="marquee-item">Specialty Brews<span>✦</span></span>
+      <span class="marquee-item">Ethically Sourced<span>✦</span></span>
+      <span class="marquee-item">Single Origin<span>✦</span></span>
+      <span class="marquee-item">Fresh Pastries<span>✦</span></span>
+      <span class="marquee-item">Live Music<span>✦</span></span>
+      <span class="marquee-item">Cold Brew<span>✦</span></span>
+      <span class="marquee-item">Pour-Over<span>✦</span></span>
+      <span class="marquee-item">Small Batch Roast<span>✦</span></span>
+    </div>
+  </div>
+
+  <!-- OFFERINGS -->
+  <section class="strip">
+    <span class="label">What We Do</span>
+    <h2 style="margin-bottom:3rem;">More Than Just <span class="gold">Coffee.</span></h2>
+    <div class="grid-3">
+      <div class="card" style="padding:2rem;">
+        <div class="feature-icon">☕</div>
+        <h3>Specialty Brews</h3>
+        <div class="divider"></div>
+        <p class="muted" style="font-size:0.95rem;">Single-origin pour-overs, cold brews, and classic espresso — all sourced with obsessive care from farms we trust.</p>
+      </div>
+      <div class="card" style="padding:2rem;">
+        <div class="feature-icon">🥐</div>
+        <h3>Fresh Pastries</h3>
+        <div class="divider"></div>
+        <p class="muted" style="font-size:0.95rem;">Baked fresh every morning — flaky croissants, seasonal muffins, and local-baker specials that pair perfectly with your brew.</p>
+      </div>
+      <div class="card" style="padding:2rem;">
+        <div class="feature-icon">🎵</div>
+        <h3>Live Sessions</h3>
+        <div class="divider"></div>
+        <p class="muted" style="font-size:0.95rem;">Weekend evenings come alive with acoustic sets and jazz. The perfect soundtrack to your favourite cup.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT TEASER -->
+  <section>
+    <div class="grid-2" style="align-items:center; gap:5rem;">
+      <div class="photo-block" style="height:380px; border:1px solid rgba(200,146,42,0.15);">
+        ☕ Café Atmosphere Photo
+      </div>
+      <div>
+        <span class="label">Our Story</span>
+        <h2 style="margin-bottom:1rem;">A Garage Roastery <span class="gold">Turned Beloved Café.</span></h2>
+        <div class="divider"></div>
+        <p class="muted" style="margin-bottom:1.5rem;">What started in 2018 as a weekend experiment with green beans and a home roaster has become the heartbeat of a community. Breva is built on obsession, warmth, and a genuine love for the craft.</p>
+        <a href="about.html" class="btn btn-outline">Read Our Story</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-strip">
+    <span class="label" style="text-align:center; display:block;">Come By</span>
+    <h2 style="margin-bottom:1rem;">Ready for Your <span class="gold">Favourite Cup?</span></h2>
+    <p class="muted" style="max-width:420px; margin:0 auto 2.2rem;">Open daily 7 AM – 10 PM. Find us in the heart of Mysuru.</p>
+    <a href="contact.html" class="btn btn-gold">Get Directions</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-logo">Breva</span>
+    <p>© 2025 Breva Coffee. All rights reserved.</p>
+    <p>Mysuru, Karnataka, India</p>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  </script>
+</body>
+</html>

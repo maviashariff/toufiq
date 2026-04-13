@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Breva Coffee</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1.2fr;
+      gap: 5rem; align-items: start;
+    }
+    .info-card {
+      border-left: 2px solid var(--gold);
+      padding: 1.2rem 0 1.2rem 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .info-card-label {
+      font-size: 0.7rem; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem;
+    }
+    .info-card p { color: var(--cream-dk); font-size: 0.97rem; line-height: 1.6; }
+    .info-card a { color: var(--cream-dk); text-decoration: none; transition: color 0.3s; }
+    .info-card a:hover { color: var(--gold); }
+
+    .map-placeholder {
+      height: 260px; background: var(--mid);
+      border: 1px solid rgba(200,146,42,0.18);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 0.8rem; margin-bottom: 2rem;
+      color: var(--muted); font-size: 0.9rem;
+    }
+
+    .hours-row {
+      display: flex; justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(200,146,42,0.12);
+      font-size: 0.92rem;
+    }
+    .hours-row .day { color: var(--cream-dk); }
+    .hours-row .time { color: var(--gold); }
+    .hours-row.today { background: rgba(200,146,42,0.05); padding-left: 0.5rem; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .success-msg {
+      display: none; background: rgba(200,146,42,0.1);
+      border: 1px solid rgba(200,146,42,0.3);
+      padding: 1.2rem 1.5rem; margin-top: 1rem;
+      font-size: 0.92rem;
+    }
+    .success-msg.show { display: block; }
+
+    @media (max-width: 768px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-logo">Bre<span>va</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div>
+      <span class="label">Get in Touch</span>
+      <h1>Find <span class="gold">Breva.</span></h1>
+    </div>
+  </div>
+
+  <!-- CONTACT CONTENT -->
+  <section>
+    <div class="contact-grid">
+
+      <!-- LEFT: Info -->
+      <div>
+        <span class="label">Location & Hours</span>
+        <h2 style="margin-bottom:2rem;">We'd Love to <span class="gold">See You.</span></h2>
+
+        <div class="info-card">
+          <div class="info-card-label">📍 Address</div>
+          <p>14, Sayyaji Rao Road<br>Near Devaraja Market<br>Mysuru, Karnataka 570001</p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-label">📞 Phone</div>
+          <p><a href="tel:+918012345678">+91 80 1234 5678</a></p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-label">✉️ Email</div>
+          <p><a href="mailto:hello@brevacoffee.in">hello@brevacoffee.in</a></p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-label">📱 Social</div>
+          <p>
+            <a href="#">@brevacoffee</a> on Instagram &amp; Facebook
+          </p>
+        </div>
+
+        <!-- Map placeholder -->
+        <div class="map-placeholder">
+          <span style="font-size:2rem;">📌</span>
+          <span>14, Sayyaji Rao Road, Mysuru</span>
+          <a href="https://maps.google.com" target="_blank" class="btn btn-outline" style="font-size:0.72rem; padding:0.5rem 1.2rem;">Open in Maps →</a>
+        </div>
+
+        <!-- Hours -->
+        <span class="label">Opening Hours</span>
+        <div id="hoursTable">
+          <div class="hours-row"><span class="day">Monday – Friday</span><span class="time">7:00 AM – 9:00 PM</span></div>
+          <div class="hours-row"><span class="day">Saturday</span><span class="time">8:00 AM – 10:00 PM</span></div>
+          <div class="hours-row"><span class="day">Sunday</span><span class="time">9:00 AM – 8:00 PM</span></div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Form -->
+      <div>
+        <span class="label">Drop Us a Line</span>
+        <h2 style="margin-bottom:2rem;">Send a <span class="gold">Message.</span></h2>
+
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">First Name</label>
+              <input type="text" id="fname" placeholder="Arjun" required />
+            </div>
+            <div class="form-group">
+              <label for="lname">Last Name</label>
+              <input type="text" id="lname" placeholder="Sharma" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="you@example.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <select id="subject">
+              <option value="" disabled selected>Choose a topic...</option>
+              <option>General Enquiry</option>
+              <option>Event Booking</option>
+              <option>Roastery Tour</option>
+              <option>Wholesale / Bulk Order</option>
+              <option>Feedback</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="Tell us what's on your mind..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-gold" style="width:100%;">Send Message</button>
+
+          <div class="success-msg" id="successMsg">
+            ✓ &nbsp;Message sent! We'll get back to you within 24 hours. See you soon ☕
+          </div>
+        </form>
+
+        <!-- Event booking note -->
+        <div style="margin-top:2.5rem; padding:1.5rem; background:var(--dark); border:1px solid rgba(200,146,42,0.15);">
+          <span class="label" style="margin-bottom:0.5rem;">Planning an Event?</span>
+          <p class="muted" style="font-size:0.9rem;">We host private events, corporate morning sessions, and birthday celebrations. Reach out via the form above or call us directly — we'd love to host you.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-logo">Breva</span>
+    <p>© 2025 Breva Coffee. All rights reserved.</p>
+    <p>Mysuru, Karnataka, India</p>
+  </footer>
+
+  <script>
+    // Hamburger
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    // Highlight today's hours
+    const dayMap = ['Sunday','Monday – Friday','Monday – Friday','Monday – Friday','Monday – Friday','Monday – Friday','Saturday'];
+    const today  = dayMap[new Date().getDay()];
+    document.querySelectorAll('.hours-row').forEach(row => {
+      if (row.querySelector('.day').textContent === today) row.classList.add('today');
+    });
+
+    // Form submit
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const fname = document.getElementById('fname').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg   = document.getElementById('message').value.trim();
+
+      if (!fname || !email || !msg) {
+        alert('Please fill in all required fields.');
+        return;
+      }
+      if (!/\S+@\S+\.\S+/.test(email)) {
+        alert('Please enter a valid email address.');
+        return;
+      }
+      this.reset();
+      document.getElementById('successMsg').classList.add('show');
+      setTimeout(() => document.getElementById('successMsg').classList.remove('show'), 5000);
+    });
+  </script>
+</body>
+</html>

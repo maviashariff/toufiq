@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Breva Coffee</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .value-item {
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(200,146,42,0.2);
+      transition: border-color 0.3s;
+    }
+    .value-item:hover { border-color: var(--gold); }
+    .value-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem; color: rgba(200,146,42,0.18);
+      line-height: 1; margin-bottom: 0.5rem;
+    }
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+      width: 1px; background: rgba(200,146,42,0.25);
+    }
+    .timeline-item { position: relative; margin-bottom: 2.5rem; }
+    .timeline-item::before {
+      content: ''; position: absolute; left: -2rem; top: 6px;
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--gold); border: 2px solid var(--espresso);
+      box-shadow: 0 0 0 3px rgba(200,146,42,0.3);
+    }
+    .timeline-year {
+      font-size: 0.72rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 0.3rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-logo">Bre<span>va</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div>
+      <span class="label">Our Story</span>
+      <h1>About <span class="gold">Breva.</span></h1>
+    </div>
+  </div>
+
+  <!-- STORY -->
+  <section>
+    <div class="grid-2" style="align-items:center; gap:5rem;">
+      <div>
+        <span class="label">How It Started</span>
+        <h2 style="margin-bottom:1rem;">A Dream Brewed <span class="gold">Slowly.</span></h2>
+        <div class="divider"></div>
+        <p class="muted" style="margin-bottom:1.2rem;">
+          Founded in 2018 by Arjun and Priya Sharma, Breva began as a tiny roastery in a garage in Mysuru. The name "Breva" comes from the Italian term for a steady, warm wind — reliable and comforting.
+        </p>
+        <p class="muted">
+          What started as a weekend hobby quickly became a calling. Today, Breva is a beloved corner café — a meeting point for creators, students, and coffee lovers who know the difference a good cup makes.
+        </p>
+      </div>
+      <div class="photo-block" style="height:380px; border:1px solid rgba(200,146,42,0.15);">
+        📷 Founders Photo
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="strip">
+    <span class="label">The Journey</span>
+    <h2 style="margin-bottom:3rem;">How We <span class="gold">Got Here.</span></h2>
+    <div style="max-width:650px;" class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-year">2018</div>
+        <h3>The Garage Roast</h3>
+        <p class="muted" style="font-size:0.95rem; margin-top:0.4rem;">Arjun begins roasting single-origin beans at home. Friends start placing weekly orders. Something is clearly working.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2019</div>
+        <h3>First Pop-Up</h3>
+        <p class="muted" style="font-size:0.95rem; margin-top:0.4rem;">Breva sets up its first stall at Mysuru's weekend flea market. The queue stretches down the lane by 9 AM.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2021</div>
+        <h3>The Café Opens</h3>
+        <p class="muted" style="font-size:0.95rem; margin-top:0.4rem;">A 40-seat café opens on Sayyaji Rao Road. Within a month, it's fully booked on weekends.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2023</div>
+        <h3>Roastery Expansion</h3>
+        <p class="muted" style="font-size:0.95rem; margin-top:0.4rem;">A dedicated micro-roastery is added. Breva now supplies three other cafés across Karnataka.</p>
+      </div>
+      <div class="timeline-item" style="margin-bottom:0;">
+        <div class="timeline-year">2025</div>
+        <h3>Still Going Strong</h3>
+        <p class="muted" style="font-size:0.95rem; margin-top:0.4rem;">1,000+ guests a month, 24 bean origins, and a team that still cares as much as day one.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section>
+    <span class="label">What We Stand For</span>
+    <h2 style="margin-bottom:3rem;">Our <span class="gold">Values.</span></h2>
+    <div class="grid-3" style="gap:2.5rem;">
+      <div class="value-item">
+        <div class="value-num">01</div>
+        <h3 style="margin-bottom:0.6rem;">Ethical Sourcing</h3>
+        <p class="muted" style="font-size:0.95rem;">Every bean is traced to the farmer. We pay above market rate and build long-term, transparent relationships.</p>
+      </div>
+      <div class="value-item">
+        <div class="value-num">02</div>
+        <h3 style="margin-bottom:0.6rem;">Craft First</h3>
+        <p class="muted" style="font-size:0.95rem;">We roast in small batches, brew with precision, and never cut corners — not even on a busy Monday morning.</p>
+      </div>
+      <div class="value-item">
+        <div class="value-num">03</div>
+        <h3 style="margin-bottom:0.6rem;">Community</h3>
+        <p class="muted" style="font-size:0.95rem;">Breva is a gathering place, a creative hub, and a home away from home. Everyone is welcome here.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="strip">
+    <span class="label">The Crew</span>
+    <h2 style="margin-bottom:3rem;">Meet the <span class="gold">Team.</span></h2>
+    <div class="grid-3">
+      <div class="card" style="padding:2rem; text-align:center;">
+        <div style="width:88px; height:88px; border-radius:50%; background:var(--mid); border:2px solid rgba(200,146,42,0.3); margin:0 auto 1.2rem; display:flex; align-items:center; justify-content:center; font-size:2rem;">☕</div>
+        <h3>Arjun Sharma</h3>
+        <p style="color:var(--gold); font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; margin:0.4rem 0 0.8rem;">Co-Founder & Head Roaster</p>
+        <p class="muted" style="font-size:0.9rem;">10+ years in specialty coffee. Arjun leads every roast with quiet, methodical obsession.</p>
+      </div>
+      <div class="card" style="padding:2rem; text-align:center;">
+        <div style="width:88px; height:88px; border-radius:50%; background:var(--mid); border:2px solid rgba(200,146,42,0.3); margin:0 auto 1.2rem; display:flex; align-items:center; justify-content:center; font-size:2rem;">🌿</div>
+        <h3>Priya Sharma</h3>
+        <p style="color:var(--gold); font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; margin:0.4rem 0 0.8rem;">Co-Founder & Creative Director</p>
+        <p class="muted" style="font-size:0.9rem;">Priya curates everything — from the menu to the music to the way the light falls in the afternoon.</p>
+      </div>
+      <div class="card" style="padding:2rem; text-align:center;">
+        <div style="width:88px; height:88px; border-radius:50%; background:var(--mid); border:2px solid rgba(200,146,42,0.3); margin:0 auto 1.2rem; display:flex; align-items:center; justify-content:center; font-size:2rem;">✨</div>
+        <h3>Rohan Nair</h3>
+        <p style="color:var(--gold); font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; margin:0.4rem 0 0.8rem;">Head Barista</p>
+        <p class="muted" style="font-size:0.9rem;">Rohan's latte art has a fan club. He trains the bar team and keeps the morning rush effortless.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-logo">Breva</span>
+    <p>© 2025 Breva Coffee. All rights reserved.</p>
+    <p>Mysuru, Karnataka, India</p>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  </script>
+</body>
+</html>
